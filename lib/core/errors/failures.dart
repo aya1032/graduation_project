@@ -42,6 +42,7 @@ abstract class Failure extends Equatable {
 
   /// بيحوّل خطأ Dio لـ Failure مفهوم
   factory Failure.fromDio(DioException e) {
+    print('DIO ERROR: type=${e.type} | message=${e.message} | error=${e.error}');
     // 1) مفيش اتصال أو السيرفر مش شغال
     if (e.type == DioExceptionType.connectionTimeout ||
         e.type == DioExceptionType.sendTimeout ||

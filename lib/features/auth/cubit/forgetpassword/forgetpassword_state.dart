@@ -1,10 +1,30 @@
-part of 'forgetpassword_cubit.dart';
+import 'package:equatable/equatable.dart';
 
-sealed class ForgetpasswordState extends Equatable {
-  const ForgetpasswordState();
+abstract class ForgotPasswordState extends Equatable {
+  const ForgotPasswordState();
 
   @override
-  List<Object> get props => [];
+  List<Object?> get props => [];
 }
 
-final class ForgetpasswordInitial extends ForgetpasswordState {}
+class ForgotPasswordInitial extends ForgotPasswordState {
+  const ForgotPasswordInitial();
+}
+
+class ForgotPasswordLoading extends ForgotPasswordState {
+  const ForgotPasswordLoading();
+}
+
+// تم الإرسال: الشاشة تعرض رسالة التأكيد
+class ForgotPasswordSent extends ForgotPasswordState {
+  const ForgotPasswordSent();
+}
+
+class ForgotPasswordError extends ForgotPasswordState {
+  const ForgotPasswordError(this.message);
+
+  final String message;
+
+  @override
+  List<Object?> get props => [message];
+}

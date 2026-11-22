@@ -57,4 +57,15 @@ class AppStrings {
 
   // Age
   static String yearsLabel(int age) => '$age سنوات';
+  // Forgot Password
+static const forgotTitle = 'هل نسيت كلمة المرور؟';
+static const forgotSubtitle =
+    'لا تقلق، يمكنك استعادة الوصول إلى حسابك بسهولة من خلال الخطوات التالية.';
+static const sendResetLink = 'إرسال رابط إعادة التعيين';
+static const backToLogin = 'العودة إلى تسجيل الدخول';
+
+// Reset link sent
+static const linkSentTitle = 'تم إرسال رابط الاستعادة!';
+static const linkSentMessage =
+    'أرسلنا رابط إعادة تعيين كلمة المرور إلى بريدك الإلكتروني. يُرجى التحقق من صندوق الوارد واتباع التعليمات.';
 }

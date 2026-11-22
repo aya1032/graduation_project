@@ -33,7 +33,7 @@ final appRouter = GoRouter(
       )
     ),
 
-    // شاشات مؤقتة لحد ما نبنيها
+   
     GoRoute(
       path: '/register',
       builder: (context, state) => BlocProvider(
