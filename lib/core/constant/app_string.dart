@@ -68,4 +68,19 @@ static const backToLogin = 'العودة إلى تسجيل الدخول';
 static const linkSentTitle = 'تم إرسال رابط الاستعادة!';
 static const linkSentMessage =
     'أرسلنا رابط إعادة تعيين كلمة المرور إلى بريدك الإلكتروني. يُرجى التحقق من صندوق الوارد واتباع التعليمات.';
+    // Welcome
+static const welcomeSkip = 'تخطي';
+static const welcomeTitle = 'مرحباً بك في\nرحلتنا مع طفلك';
+static const welcomeSubtitle =
+    'معاً، نساعد طفلك على فهم مشاعره والتغلب على مخاوفه بثقة وطمأنينة.';
+
+static const welcomeCardText =
+    'سنبدأ باختيار أحد مخاوف طفلك، ثم نطرح عليك بعض الأسئلة البسيطة لفهم هذا الخوف بشكل أفضل.';
+static const welcomeStart = 'لنبدأ الآن';
+static const fearTitle = 'ما هو الخوف الذي\nترغبون في التركيز عليه؟';
+static const fearSubtitle = 'حدّد الخوف الذي يواجهه الطفل،\nويمكن تعديل الاختيارات لاحقًا في أي وقت.';
+static const fearDark = 'الخوف\nمن الظلام';
+static const fearSeparation = 'الخوف من\nبُعد الوالدين';
+static const fearDoctor = 'الخوف\nمن الأطباء';
+static const fearLoudSound = 'الخوف من\nالصوت العالي';
 }

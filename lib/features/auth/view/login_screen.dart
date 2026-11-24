@@ -47,7 +47,7 @@ class _LoginScreenState extends State<LoginScreen> {
     return BlocListener<LoginCubit, LoginState>(
       listener: (context, state) {
         if (state is LoginSuccess) {
-        context.go('/fear-selection');
+        context.go('/welcome');
       }
       if (state is LoginError) {
         ScaffoldMessenger.of(context).showSnackBar(

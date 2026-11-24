@@ -24,14 +24,41 @@ class AuthRemoteDataSource {
 
   /// POST /api/auth/register  →  بيرجّع بيانات المستخدم
   /// الرد: { success, message, data: { userData: {...} } }
+  // Future<UserModel> register(RegisterRequestModel request) async {
+  //   final response = await _dio.post(
+  //     ApiEndpoints.register,
+  //     data: request.toJson(),
+  //   );
+
+  //   return UserModel.fromJson(
+  //     response.data['data']['userData'] as Map<String, dynamic>,
+  //   );
+  // }
   Future<UserModel> register(RegisterRequestModel request) async {
+  try {
+    print('========== REGISTER START ==========');
+    print('BASE URL: ${_dio.options.baseUrl}');
+    print('ENDPOINT: ${ApiEndpoints.register}');
+
     final response = await _dio.post(
       ApiEndpoints.register,
       data: request.toJson(),
     );
 
+    print('STATUS: ${response.statusCode}');
+    print('RESPONSE: ${response.data}');
+
     return UserModel.fromJson(
       response.data['data']['userData'] as Map<String, dynamic>,
     );
+  } on DioException catch (e) {
+    print('DIO ERROR TYPE: ${e.type}');
+    print('DIO ERROR MESSAGE: ${e.message}');
+    print('DIO ERROR RESPONSE: ${e.response?.data}');
+    rethrow;
+  } catch (e) {
+    print('OTHER ERROR: $e');
+    rethrow;
   }
+}
 }

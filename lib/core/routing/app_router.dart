@@ -1,10 +1,13 @@
 import 'package:aman_graduation_broject/core/di/injection_container.dart';
+import 'package:aman_graduation_broject/features/auth/cubit/forgetpassword/forgetpassword_cubit.dart';
 import 'package:aman_graduation_broject/features/auth/cubit/login/login_cubit.dart';
 import 'package:aman_graduation_broject/features/auth/cubit/register/register_cubit.dart';
 import 'package:aman_graduation_broject/features/auth/data/data%20sources/auth_local_data_source.dart';
 import 'package:aman_graduation_broject/features/auth/data/repositories/auth_repository.dart';
 import 'package:aman_graduation_broject/features/auth/data/repositories/fake_auth_repositories.dart';
+import 'package:aman_graduation_broject/features/auth/view/forgetpassword.dart';
 import 'package:aman_graduation_broject/features/auth/view/register_screen.dart';
+import 'package:aman_graduation_broject/features/auth/view/welcome_screen.dart';
 import 'package:aman_graduation_broject/features/splash/cubit/splash-cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -41,16 +44,51 @@ final appRouter = GoRouter(
         child: const RegisterScreen(),
       ),
     ),
-    GoRoute(
-      path: '/forgot-password',
-      builder: (context, state) => const _TempScreen('Forgot Password'),
-    ),
+
+    
+   GoRoute(
+  path: '/forgot-password',
+  builder: (context, state) => BlocProvider(
+    create: (_) => ForgotPasswordCubit(FakeAuthRepository()),
+    child: const ForgotPasswordScreen(),
+  ),
+),
+
+
     GoRoute(
       path: '/fear-selection',
-      builder: (context, state) => const _TempScreen('Fear Selection'),
+      builder: (context, state) => const _FearTempScreen(),
     ),
+
+
+    GoRoute(
+  path: '/welcome',
+  builder: (context, state) => const WelcomeScreen(),
+),
   ],
 );
+class _FearTempScreen extends StatelessWidget {
+  const _FearTempScreen();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Fear Selection'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.logout),
+            onPressed: () async {
+              await sl<AuthLocalDataSource>().clearToken();
+              if (context.mounted) context.go('/login');
+            },
+          ),
+        ],
+      ),
+      body: const Center(child: Text('Fear Selection')),
+    );
+  }
+}
 
 class _TempScreen extends StatelessWidget {
   const _TempScreen(this.title);

@@ -54,9 +54,9 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
             fit: StackFit.expand,
             children: [
               Image.asset(
-                'assets/images/auth_bg.png',
+                'assets/images/forget_password_bg.png',
                 fit: BoxFit.cover,
-                alignment: Alignment.bottomCenter,
+                //alignment: Alignment.bottomCenter,
               ),
               SafeArea(
                 child: SingleChildScrollView(
@@ -78,10 +78,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                           ),
                         ),
                       ),
-                      const SizedBox(height: 16),
-                      const _EnvelopePlaceholder(),
-                      const SizedBox(height: 28),
-
+                      SizedBox(height: MediaQuery.of(context).size.height * 0.30),
                       // تبديل المحتوى حسب الحالة
                       if (sent)
                         _SentContent(onBack: () => context.pop())

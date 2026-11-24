@@ -64,7 +64,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     return BlocListener<RegisterCubit, RegisterState>(
       listener: (context, state) {
         if (state is RegisterSuccess) {
-          context.go('/fear-selection');
+          context.go('/welcome');
         }
         if (state is RegisterError) {
           ScaffoldMessenger.of(context).showSnackBar(

@@ -5,7 +5,7 @@ class AppColors {
 
   // ألوان النصوص
   static const textPrimary = Color(0xFF4A3FB0);   // السلوجان والعناوين (بنفسجي غامق)
-  static const textBody = Color(0xFF2E2A4A);      // الجمل التوضيحية
+  static const textBody = Color.fromARGB(255, 120, 108, 199);      // الجمل التوضيحية
   static const textHint = Color(0xFFAAAAAA);      // نصوص الحقول (للـ Login بعدين)
 
   // شريط التحميل
@@ -25,4 +25,8 @@ class AppColors {
   static const link = Color(0xFF5A57C9);            // "نسيت كلمة المرور؟" و"إنشاء حساب جديد"
   static const error = Color(0xFFE05A6D);   
   static const screenBackground = Color(0xFFFBF8F3); // الكريمي        // رسائل الخطأ وإطار الحقل الغلط    // الجزء الفاضي
+  static const cardBackground = Colors.white;
+  static const cardBorder = Color(0xFFEDE9F8);
+  static const fearScreenBackground = Color(0xFFFFFAEF); // كريمي زي التصميم
 }
+
