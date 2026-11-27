@@ -20,7 +20,7 @@ class WelcomeScreen extends StatelessWidget {
         fit: StackFit.expand,
         children: [
           // الخلفية (فيها الأم والمستطيل والحبة البنفسجي)
-          Image.asset('assets/images/welcome_bg.png', fit: BoxFit.cover),
+          Image.asset('assets/images/welcome.png', fit: BoxFit.cover),
 
           // زر تخطي
           // SafeArea(
