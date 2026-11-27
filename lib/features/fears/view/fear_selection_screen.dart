@@ -1,4 +1,6 @@
 import 'package:aman_graduation_broject/core/constant/app_string.dart';
+import 'package:aman_graduation_broject/core/di/injection_container.dart';
+import 'package:aman_graduation_broject/features/auth/data/data%20sources/auth_local_data_source.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -16,6 +18,19 @@ class FearSelectionScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(
+        title: const Text('Fear Selection'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.logout),
+            onPressed: () async {
+              await sl<AuthLocalDataSource>().clearToken();
+              if (context.mounted) context.go('/login');
+            },
+          ),
+        ],
+      ),
+      
       backgroundColor: AppColors.fearScreenBackground,
       body: SafeArea(
         child: Padding(
