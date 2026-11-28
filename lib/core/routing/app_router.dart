@@ -8,6 +8,8 @@ import 'package:aman_graduation_broject/features/auth/data/repositories/fake_aut
 import 'package:aman_graduation_broject/features/auth/view/forgetpassword.dart';
 import 'package:aman_graduation_broject/features/auth/view/register_screen.dart';
 import 'package:aman_graduation_broject/features/auth/view/welcome_screen.dart';
+import 'package:aman_graduation_broject/features/fears/data/cubit/fear/fear_cubit.dart';
+import 'package:aman_graduation_broject/features/fears/data/repositories/fake_fear_repository.dart';
 import 'package:aman_graduation_broject/features/fears/view/fear_home_screen.dart';
 import 'package:aman_graduation_broject/features/fears/view/fear_selection_screen.dart';
 import 'package:aman_graduation_broject/features/splash/cubit/splash-cubit.dart';
@@ -58,9 +60,12 @@ final appRouter = GoRouter(
 
 
     GoRoute(
-      path: '/fear-selection',
-      builder: (context, state) => const FearSelectionScreen(),
-    ),
+  path: '/fear-selection',
+  builder: (context, state) => BlocProvider(
+    create: (_) => FearCubit(FakeFearRepository()),
+    child: const FearSelectionScreen(),
+  ),
+),
 
     GoRoute(
   path: '/fear-home/:fearId',

@@ -83,4 +83,5 @@ static const fearDark = 'الخوف\nمن الظلام';
 static const fearSeparation = 'الخوف من\nبُعد الوالدين';
 static const fearDoctor = 'الخوف\nمن الأطباء';
 static const fearLoudSound = 'الخوف من\nالصوت العالي';
+static const comingSoon = 'قريباً';
 }

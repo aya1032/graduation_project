@@ -20,8 +20,13 @@ class AuthRepositoryImpl implements AuthRepository {
   Future<Either<Failure, Unit>> login(LoginRequestModel request) async {
     try {
       final token = await _remote.login(request);
-      await _local.saveToken(token); // التوكن بيتحفظ هنا، والـ Cubit مش بيشوفه
+      await _local.saveToken(token);
+      final savedToken = await _local.getToken();
+
+print('Token saved successfully: ${savedToken != null}');
+       // التوكن بيتحفظ هنا، والـ Cubit مش بيشوفه
       return const Right(unit);
+      
     } on DioException catch (e) {
       return Left(Failure.fromDio(e));
     } catch (_) {

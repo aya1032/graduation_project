@@ -1,20 +1,20 @@
 import 'package:aman_graduation_broject/core/constant/app_string.dart';
 import 'package:flutter/material.dart';
 
-
-
 class FearOption {
   const FearOption({
     required this.id,
     required this.label,
     required this.icon,
     required this.color,
+    this.isAvailable = false, // الافتراضي: مش متاح
   });
 
-  final String id;       // القيمة اللي هتتبعت للباك لاحقاً
+  final String id;
   final String label;
-  final IconData icon;   // مؤقت لحد ما الصور توصل
+  final IconData icon;
   final Color color;
+  final bool isAvailable;
 }
 
 const fearOptions = [
@@ -23,6 +23,7 @@ const fearOptions = [
     label: AppStrings.fearDark,
     icon: Icons.nightlight_round,
     color: Color(0xFF9B8CE8),
+    isAvailable: true, // الوحيد المتاح
   ),
   FearOption(
     id: 'separation',
