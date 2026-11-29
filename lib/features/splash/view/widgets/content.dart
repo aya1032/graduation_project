@@ -18,8 +18,8 @@ class Content extends StatelessWidget {
       child: Column(
         children: [
           const Spacer(flex: 2),
-          const LogoPlaceholder(),
-          const SizedBox(height: 20),
+          //const LogoPlaceholder(),
+          const SizedBox(height: 100),
 
           // السلوجان
           const Padding(
@@ -34,11 +34,11 @@ class Content extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 10),
 
           // الجملة التوضيحية
           const Padding(
-            padding: EdgeInsets.symmetric(horizontal: 40),
+            padding: EdgeInsets.symmetric(horizontal: 50),
             child: Text(
               AppStrings.splashDescription,
               textAlign: TextAlign.center,

@@ -78,10 +78,13 @@ static const welcomeCardText =
     'سنبدأ باختيار أحد مخاوف طفلك، ثم نطرح عليك بعض الأسئلة البسيطة لفهم هذا الخوف بشكل أفضل.';
 static const welcomeStart = 'لنبدأ الآن';
 static const fearTitle = 'ما هو الخوف الذي\nترغبون في التركيز عليه؟';
-static const fearSubtitle = 'حدّد الخوف الذي يواجهه الطفل،\nويمكن تعديل الاختيارات لاحقًا في أي وقت.';
+static const fearSubtitle = 'حدّد الخوف الذي يواجهه الطفل،\nثم أجب عن الاساله التي تخص هذا الخوف';
 static const fearDark = 'الخوف\nمن الظلام';
 static const fearSeparation = 'الخوف من\nبُعد الوالدين';
 static const fearDoctor = 'الخوف\nمن الأطباء';
 static const fearLoudSound = 'الخوف من\nالصوت العالي';
 static const comingSoon = 'قريباً';
+static const nextButton = 'التالي';
+static const stepLabel = 'الخطوة';
+static String stepOf(int step) => '$stepLabel $step من 2';
 }

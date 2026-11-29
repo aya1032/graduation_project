@@ -20,7 +20,14 @@ class WelcomeScreen extends StatelessWidget {
         fit: StackFit.expand,
         children: [
           // الخلفية (فيها الأم والمستطيل والحبة البنفسجي)
-          Image.asset('assets/images/welcome.png', fit: BoxFit.cover),
+          Image.asset('assets/images/image copy 11.png', fit: BoxFit.cover),
+          // صورة اللوجو (فوق النصوص)
+Positioned(
+  top: h * 0.08,
+  left: 24,
+  right: 24,
+  child: const _HeaderPlaceholder(),
+),
 
           // زر تخطي
           // SafeArea(
@@ -44,7 +51,7 @@ class WelcomeScreen extends StatelessWidget {
 
           // العنوان + الجملة (بين الأم والمستطيل)
           Positioned(
-            top: h * 0.375,
+            top: h * 0.275,
             left: 24,
             right: 24,
             child: const Column(
@@ -74,16 +81,16 @@ class WelcomeScreen extends StatelessWidget {
           ),
 
           // نص داخل المستطيل (تحت الحبة البنفسجي)
-          Positioned(
-            top: h * 0.60,
-            left: 24,
-            right: 24,
-            child: const _CardContent(),
-          ),
+          // Positioned(
+          //   top: h * 0.60,
+          //   left: 24,
+          //   right: 24,
+          //   child: const _CardContent(),
+          // ),
 
           // الزر
           Positioned(
-            bottom: h * 0.12,
+            bottom: h * 0.09,
             left: 24,
             right: 24,
             child: AppButton(
@@ -118,6 +125,30 @@ class _CardContent extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+class _HeaderPlaceholder extends StatelessWidget {
+  const _HeaderPlaceholder();
+
+  @override
+  Widget build(BuildContext context) {
+    // لما الصورة توصل:
+    // return Image.asset('assets/images/login_header.png', height: 260);
+    return Container(
+      height: 120,
+      width: double.infinity,
+      decoration: BoxDecoration(
+        //color: Colors.white.withOpacity(0.5),
+        borderRadius: BorderRadius.circular(28),
+      ),
+      alignment: Alignment.center,
+      child:  Image.asset(
+                'assets/images/image copy 9.png',
+                fit: BoxFit.cover,
+                alignment: Alignment.topCenter, // التلال والبيت تفضل ظاهرة
+              ),
     );
   }
 }

@@ -6,7 +6,7 @@ class Background extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Image.asset(
-      'assets/images/splash-background.png',
+      'assets/images/image copy 5.png',
       fit: BoxFit.cover,
       // لو الصورة مش لاقيها، يظهر تدرج بدل شاشة حمرا
       errorBuilder: (_, __, ___) => const DecoratedBox(

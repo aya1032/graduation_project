@@ -1,4 +1,4 @@
-import 'package:aman_graduation_broject/core/constant/app_string.dart';
+ import 'package:aman_graduation_broject/core/constant/app_string.dart';
 import 'package:aman_graduation_broject/features/auth/cubit/login/login_cubit.dart';
 import 'package:aman_graduation_broject/features/auth/cubit/login/login_state.dart';
 import 'package:flutter/material.dart';
@@ -83,8 +83,9 @@ class _LoginScreenState extends State<LoginScreen> {
                 child: Column(
                   children: [
                     const SizedBox(height: 24),
-                    const _HeaderPlaceholder(),
-                    const SizedBox(height: 16),
+                     const _HeaderPlaceholder(),
+                    
+                    const SizedBox(height: 12),
 
                     const Text(
                       AppStrings.loginTitle,
@@ -208,18 +209,15 @@ class _HeaderPlaceholder extends StatelessWidget {
       height: 220,
       width: double.infinity,
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.5),
+        //color: Colors.white.withOpacity(0.5),
         borderRadius: BorderRadius.circular(28),
       ),
       alignment: Alignment.center,
-      child: const Text(
-        AppStrings.appName,
-        style: TextStyle(
-          fontSize: 40,
-          fontWeight: FontWeight.w900,
-          color: AppColors.textPrimary,
-        ),
-      ),
+      child:  Image.asset(
+                'assets/images/image copy 9.png',
+                fit: BoxFit.cover,
+                alignment: Alignment.bottomCenter, // التلال والبيت تفضل ظاهرة
+              ),
     );
   }
 }
