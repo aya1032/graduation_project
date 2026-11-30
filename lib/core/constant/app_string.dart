@@ -87,4 +87,23 @@ static const comingSoon = 'قريباً';
 static const nextButton = 'التالي';
 static const stepLabel = 'الخطوة';
 static String stepOf(int step) => '$stepLabel $step من 2';
+// Forgot: الخطوة 1
+static const sendCodeButton = 'إرسال رمز التحقق';
+
+// Forgot: الخطوة 2
+static const codeTitle = 'أدخل رمز التحقق';
+static const codeSubtitle =
+    'تم إرسال رمز التحقق إلى بريدك الإلكتروني\nمن فضلك أدخله أدناه';
+static const resendCode = 'إعادة إرسال الرمز';
+static const verifyButton = 'تحقق';
+static const codeIncomplete = 'من فضلك أدخلي الرمز كاملاً (6 أرقام)';
+
+static const newPasswordTitle = 'كلمة مرور جديدة';
+static const newPasswordSubtitle = 'الرجاء إدخال كلمة مرور جديدة لحسابك';
+static const newPasswordHint = 'أدخلي كلمة المرور الجديدة';
+static const confirmNewPasswordHint = 'أعيدي إدخال كلمة المرور الجديدة';
+static const passwordRuleTitle = 'يجب أن تكون كلمة المرور من:';
+static const passwordRuleText = '8 أحرف على الأقل';
+static const savePasswordButton = 'حفظ كلمة المرور';
+static const passwordChanged = 'تم تغيير كلمة المرور بنجاح';
 }

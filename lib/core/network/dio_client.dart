@@ -46,10 +46,13 @@ class DioClient {
 
   late final Dio dio;
 
-  static const _publicPaths = [
-    ApiEndpoints.login,
-    ApiEndpoints.register,
-  ];
+ static const _publicPaths = [
+  ApiEndpoints.login,
+  ApiEndpoints.register,
+  ApiEndpoints.forgotPassword,
+  ApiEndpoints.verifyResetCode,
+  ApiEndpoints.resetPassword,
+];
 
   bool _isPublic(String path) => _publicPaths.contains(path);
 }

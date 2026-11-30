@@ -5,6 +5,8 @@ import 'package:aman_graduation_broject/features/auth/cubit/register/register_cu
 import 'package:aman_graduation_broject/features/auth/data/data%20sources/auth_local_data_source.dart';
 import 'package:aman_graduation_broject/features/auth/data/repositories/auth_repository.dart';
 import 'package:aman_graduation_broject/features/auth/data/repositories/fake_auth_repositories.dart';
+import 'package:aman_graduation_broject/features/auth/view/forget_code_screen.dart';
+import 'package:aman_graduation_broject/features/auth/view/forget_new_password_screen.dart';
 import 'package:aman_graduation_broject/features/auth/view/forgetpassword.dart';
 import 'package:aman_graduation_broject/features/auth/view/register_screen.dart';
 import 'package:aman_graduation_broject/features/auth/view/welcome_screen.dart';
@@ -50,14 +52,28 @@ final appRouter = GoRouter(
     ),
 
     
-   GoRoute(
-  path: '/forgot-password',
-  builder: (context, state) => BlocProvider(
-    create: (_) => ForgotPasswordCubit(FakeAuthRepository()),
-    child: const ForgotPasswordScreen(),
+  ShellRoute(
+  builder: (context, state, child) => BlocProvider(
+    create: (_) => ForgotPasswordCubit(sl<AuthRepository>()),
+    child: child,
   ),
+  routes: [
+    GoRoute(
+      path: '/forgot-password',
+      builder: (context, state) => const ForgotPasswordScreen(),
+      routes: [
+        GoRoute(
+          path: 'code',
+          builder: (context, state) => const ForgotCodeScreen(),
+        ),
+        GoRoute(
+          path: 'new-password',
+          builder: (context, state) => const ForgotNewPasswordScreen(),
+        ),
+      ],
+    ),
+  ],
 ),
-
 
     GoRoute(
   path: '/fear-selection',

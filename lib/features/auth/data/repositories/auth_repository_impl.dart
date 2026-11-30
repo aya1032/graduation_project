@@ -2,7 +2,9 @@ import 'package:aman_graduation_broject/features/auth/data/data%20sources/auth_l
 import 'package:aman_graduation_broject/features/auth/data/data%20sources/auth_remote_data_source.dart';
 import 'package:aman_graduation_broject/features/auth/data/model/login_request_model.dart';
 import 'package:aman_graduation_broject/features/auth/data/model/register_request_model.dart';
+import 'package:aman_graduation_broject/features/auth/data/model/reset_password_request_model.dart';
 import 'package:aman_graduation_broject/features/auth/data/model/user_model.dart';
+import 'package:aman_graduation_broject/features/auth/data/model/varify_reset_code_request_model.dart';
 import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 
@@ -21,16 +23,10 @@ class AuthRepositoryImpl implements AuthRepository {
     try {
       final token = await _remote.login(request);
       await _local.saveToken(token);
-      final savedToken = await _local.getToken();
-
-print('Token saved successfully: ${savedToken != null}');
-       // التوكن بيتحفظ هنا، والـ Cubit مش بيشوفه
       return const Right(unit);
-      
     } on DioException catch (e) {
       return Left(Failure.fromDio(e));
     } catch (_) {
-      // رد غير متوقع (مثلاً data ناقصة)
       return const Left(UnknownFailure());
     }
   }
@@ -50,9 +46,39 @@ print('Token saved successfully: ${savedToken != null}');
 
   @override
   Future<Either<Failure, Unit>> forgotPassword(String email) async {
-    // مؤقتاً: الباك لسه ما حددش الـ endpoint
-    return const Left(
-      UnknownFailure('استعادة كلمة المرور غير متاحة حالياً'),
-    );
+    try {
+      await _remote.forgotPassword(email);
+      return const Right(unit);
+    } on DioException catch (e) {
+      return Left(Failure.fromDio(e));
+    } catch (_) {
+      return const Left(UnknownFailure());
+    }
+  }
+
+  @override
+  Future<Either<Failure, Unit>> verifyResetCode(
+      VerifyResetCodeRequestModel request) async {
+    try {
+      await _remote.verifyResetCode(request);
+      return const Right(unit);
+    } on DioException catch (e) {
+      return Left(Failure.fromDio(e));
+    } catch (_) {
+      return const Left(UnknownFailure());
+    }
+  }
+
+  @override
+  Future<Either<Failure, Unit>> resetPassword(
+      ResetPasswordRequestModel request) async {
+    try {
+      await _remote.resetPassword(request);
+      return const Right(unit);
+    } on DioException catch (e) {
+      return Left(Failure.fromDio(e));
+    } catch (_) {
+      return const Left(UnknownFailure());
+    }
   }
 }

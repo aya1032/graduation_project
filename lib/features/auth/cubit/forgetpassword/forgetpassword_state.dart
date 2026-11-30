@@ -15,9 +15,24 @@ class ForgotPasswordLoading extends ForgotPasswordState {
   const ForgotPasswordLoading();
 }
 
-// تم الإرسال: الشاشة تعرض رسالة التأكيد
-class ForgotPasswordSent extends ForgotPasswordState {
-  const ForgotPasswordSent();
+// الخطوة 1 نجحت: ننتقل لشاشة الكود
+class ForgotPasswordCodeSent extends ForgotPasswordState {
+  const ForgotPasswordCodeSent();
+}
+
+// أُعيد إرسال الكود (نفس الشاشة، نبدأ العدّاد من جديد)
+class ForgotPasswordCodeResent extends ForgotPasswordState {
+  const ForgotPasswordCodeResent();
+}
+
+// الخطوة 2 نجحت: ننتقل لشاشة الباسورد الجديد
+class ForgotPasswordCodeVerified extends ForgotPasswordState {
+  const ForgotPasswordCodeVerified();
+}
+
+// الخطوة 3 نجحت: تم تغيير كلمة المرور
+class ForgotPasswordSuccess extends ForgotPasswordState {
+  const ForgotPasswordSuccess();
 }
 
 class ForgotPasswordError extends ForgotPasswordState {

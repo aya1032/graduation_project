@@ -16,7 +16,7 @@ class AgeSelector extends StatelessWidget {
   final bool showError;
   final ValueChanged<int> onChanged;
 
-  static const _ages = [3, 4, 5, 6, 7, 8, 9, 10];
+  static const _ages = [ 4, 5, 6, 7, 8];
 
   @override
   Widget build(BuildContext context) {

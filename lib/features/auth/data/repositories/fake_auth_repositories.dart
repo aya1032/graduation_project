@@ -1,6 +1,9 @@
 import 'package:aman_graduation_broject/features/auth/data/model/login_request_model.dart';
 import 'package:aman_graduation_broject/features/auth/data/model/register_request_model.dart';
+import 'package:aman_graduation_broject/features/auth/data/model/reset_password_request_model.dart';
 import 'package:aman_graduation_broject/features/auth/data/model/user_model.dart';
+import 'package:aman_graduation_broject/features/auth/data/model/varify_reset_code_request_model.dart';
+
 import 'package:dartz/dartz.dart';
 
 import '../../../../core/errors/failures.dart';
@@ -46,13 +49,27 @@ class FakeAuthRepository implements AuthRepository {
   }
 
   @override
-  Future<Either<Failure, Unit>> forgotPassword(String email) async {
-    await Future.delayed(const Duration(seconds: 1));
+Future<Either<Failure, Unit>> forgotPassword(String email) async {
+  await Future.delayed(const Duration(seconds: 1));
+  // الباك دايماً بيرجّع نجاح حتى لو الإيميل مش مسجل
+  return const Right(unit);
+}
 
-    if (email == 'unknown@mail.com') {
-      return const Left(ServerFailure('لا يوجد حساب بهذا البريد الإلكتروني'));
-    }
-
-    return const Right(unit);
+@override
+Future<Either<Failure, Unit>> verifyResetCode(
+    VerifyResetCodeRequestModel request) async {
+  await Future.delayed(const Duration(milliseconds: 600));
+  // للتجربة: الكود الصح 123456
+  if (request.resetCode != '123456') {
+    return const Left(ServerFailure('Invalid or expired reset code'));
   }
+  return const Right(unit);
+}
+
+@override
+Future<Either<Failure, Unit>> resetPassword(
+    ResetPasswordRequestModel request) async {
+  await Future.delayed(const Duration(seconds: 1));
+  return const Right(unit);
+}
 }
