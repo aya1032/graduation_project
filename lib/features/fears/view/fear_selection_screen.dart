@@ -40,7 +40,7 @@ class FearSelectionScreen extends StatelessWidget {
             IconButton(
               icon: const Icon(Icons.logout, color: AppColors.textPrimary),
               onPressed: () async {
-                await sl<AuthLocalDataSource>().clearToken();
+                await sl<AuthLocalDataSource>().clearTokens();
                 if (context.mounted) context.go('/login');
               },
             ),

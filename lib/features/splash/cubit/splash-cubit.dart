@@ -18,7 +18,7 @@ class SplashCubit extends Cubit<SplashState> {
   Future<void> start() async {
   await Future.delayed(_splashDuration);
 
-  final hasToken = await _local.hasToken();
+  final hasToken = await _local.hasSession();
 
   debugPrint('Splash hasToken: $hasToken');
 

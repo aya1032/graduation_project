@@ -19,17 +19,17 @@ class AuthRepositoryImpl implements AuthRepository {
   final AuthLocalDataSource _local;
 
   @override
-  Future<Either<Failure, Unit>> login(LoginRequestModel request) async {
-    try {
-      final token = await _remote.login(request);
-      await _local.saveToken(token);
-      return const Right(unit);
-    } on DioException catch (e) {
-      return Left(Failure.fromDio(e));
-    } catch (_) {
-      return const Left(UnknownFailure());
-    }
+Future<Either<Failure, Unit>> login(LoginRequestModel request) async {
+  try {
+    final tokens = await _remote.login(request);
+    await _local.saveTokens(tokens);
+    return const Right(unit);
+  } on DioException catch (e) {
+    return Left(Failure.fromDio(e));
+  } catch (_) {
+    return const Left(UnknownFailure());
   }
+}
 
   @override
   Future<Either<Failure, UserModel>> register(

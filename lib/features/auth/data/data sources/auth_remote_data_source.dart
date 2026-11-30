@@ -1,3 +1,4 @@
+import 'package:aman_graduation_broject/features/auth/data/model/auth_token.dart';
 import 'package:aman_graduation_broject/features/auth/data/model/login_request_model.dart';
 import 'package:aman_graduation_broject/features/auth/data/model/register_request_model.dart';
 import 'package:aman_graduation_broject/features/auth/data/model/reset_password_request_model.dart';
@@ -13,15 +14,20 @@ class AuthRemoteDataSource {
 
   final Dio _dio;
 
-  /// POST /api/auth/login  →  بيرجّع التوكن
-  Future<String> login(LoginRequestModel request) async {
-    final response = await _dio.post(
-      ApiEndpoints.login,
-      data: request.toJson(),
-    );
+  
+  /// POST /api/auth/login  →  accessToken + refreshToken
+Future<AuthTokens> login(LoginRequestModel request) async {
+  final response = await _dio.post(
+    ApiEndpoints.login,
+    data: request.toJson(),
+  );
 
-    return response.data['data']['token'] as String;
-  }
+  final data = response.data['data'] as Map<String, dynamic>;
+  return AuthTokens(
+    accessToken: data['accessToken'] as String,
+    refreshToken: data['refreshToken'] as String,
+  );
+}
 
   /// POST /api/auth/register  →  بيرجّع بيانات المستخدم
   Future<UserModel> register(RegisterRequestModel request) async {

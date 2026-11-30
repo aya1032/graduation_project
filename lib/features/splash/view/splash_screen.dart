@@ -1,3 +1,5 @@
+import 'package:aman_graduation_broject/core/di/injection_container.dart';
+import 'package:aman_graduation_broject/core/routing/start_route_resolver.dart';
 import 'package:aman_graduation_broject/features/splash/cubit/splash-cubit.dart';
 import 'package:aman_graduation_broject/features/splash/cubit/splash_state.dart';
 import 'package:aman_graduation_broject/features/splash/view/widgets/background.dart';
@@ -12,9 +14,12 @@ class SplashScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocListener<SplashCubit, SplashState>(
-      listener: (context, state) {
+      listener: (context, state)async {
         if (state is SplashGoLogin) context.go('/login');
-        if (state is SplashGoHome) context.go('/fear-selection');
+        if (state is SplashGoHome) {
+  final route = await sl<StartRouteResolver>().resolve();
+  if (context.mounted) context.go(route);
+}
       },
       child: Scaffold(
         body: Stack(

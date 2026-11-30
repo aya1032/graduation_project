@@ -1,3 +1,5 @@
+import 'package:aman_graduation_broject/core/di/injection_container.dart';
+import 'package:aman_graduation_broject/features/auth/data/data%20sources/auth_local_data_source.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -18,14 +20,28 @@ class FearHomeScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: AppColors.fearScreenBackground,
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: AppColors.textPrimary),
-          onPressed: () => context.pop(),
-        ),
-      ),
+      appBar:  AppBar(
+  backgroundColor: Colors.transparent,
+  elevation: 0,
+  automaticallyImplyLeading: false,
+  actions: [
+    // تغيير الخوف
+    IconButton(
+      tooltip: 'تغيير الخوف',
+      icon: const Icon(Icons.swap_horiz, color: AppColors.textPrimary),
+      onPressed: () => context.go('/fear-selection'),
+    ),
+    // تسجيل الخروج
+    IconButton(
+      tooltip: 'تسجيل الخروج',
+      icon: const Icon(Icons.logout, color: AppColors.textPrimary),
+      onPressed: () async {
+        await sl<AuthLocalDataSource>().clearTokens();
+        if (context.mounted) context.go('/login');
+      },
+    ),
+  ],
+),
       body: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,

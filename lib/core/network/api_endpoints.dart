@@ -7,9 +7,12 @@ class ApiEndpoints {
   // Auth
   static const register = '/api/auth/register';
   static const login = '/api/auth/login';
+  static const refreshToken = '/api/auth/refresh-token';
   // Forgot password (OTP)
   static const forgotPassword = '/api/auth/forgot-password';
   static const verifyResetCode = '/api/auth/verify-reset-code';
   static const resetPassword = '/api/auth/reset-password';
+  static const userFears = '/api/user/fears';
+  static const userProfile = '/api/user/profile';
   
 }

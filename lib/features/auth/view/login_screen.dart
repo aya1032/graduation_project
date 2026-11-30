@@ -1,4 +1,6 @@
  import 'package:aman_graduation_broject/core/constant/app_string.dart';
+import 'package:aman_graduation_broject/core/di/injection_container.dart';
+import 'package:aman_graduation_broject/core/routing/start_route_resolver.dart';
 import 'package:aman_graduation_broject/features/auth/cubit/login/login_cubit.dart';
 import 'package:aman_graduation_broject/features/auth/cubit/login/login_state.dart';
 import 'package:flutter/material.dart';
@@ -45,10 +47,11 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return BlocListener<LoginCubit, LoginState>(
-      listener: (context, state) {
-        if (state is LoginSuccess) {
-        context.go('/welcome');
-      }
+      listener: (context, state) async {
+       if (state is LoginSuccess) {
+  final route = await sl<StartRouteResolver>().resolve();
+  if (context.mounted) context.go(route);
+}
       if (state is LoginError) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(state.message)),
