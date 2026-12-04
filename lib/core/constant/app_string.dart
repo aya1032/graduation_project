@@ -106,4 +106,40 @@ static const passwordRuleTitle = 'يجب أن تكون كلمة المرور م�
 static const passwordRuleText = '8 أحرف على الأقل';
 static const savePasswordButton = 'حفظ كلمة المرور';
 static const passwordChanged = 'تم تغيير كلمة المرور بنجاح';
+// Profile
+static const parentLabel = 'ولي الأمر';
+static const notAssessedTitle = 'لم يتم التقييم بعد';
+static const startAssessment = 'ابدأ التقييم';
+static const completedSessions = 'الجلسات المكتملة';
+static const remainingSessions = 'الجلسات المتبقية';
+static const starsBalance = 'رصيد النجوم';
+static const favoriteCharacters = 'الشخصيات المفضلة';
+static const noCharacters = 'لم يتم اختيار أي شخصيات بعد';
+static String ageYears(int age) => '$age سنوات';
+static const girl = 'بنت';
+static const boy = 'ولد';
+// Settings
+static const settingsTitle = 'الإعدادات';
+static const editProfile = 'تعديل بيانات البروفايل';
+static const editProfileSub = 'اسم الأم، اسم الطفل، العمر، الكرتون';
+static const changePassword = 'تغيير كلمة المرور';
+static const notifications = 'الإشعارات';
+static const aboutApp = 'معلومات التطبيق';
+static const deleteAccount = 'حذف الحساب';
+static const deleteAccountSub = 'سيتم حذف جميع بياناتك';
+static const logout = 'تسجيل الخروج';
+static const soon = 'قريباً';
+static const confirmLogoutTitle = 'تسجيل الخروج';
+static const confirmLogoutText = 'هل تريدين تسجيل الخروج من حسابك؟';
+static const cancel = 'إلغاء';
+static const confirm = 'تأكيد';
+// Change password
+static const currentPasswordHint = 'كلمة المرور الحالية';
+static const newPasswordFieldHint = 'كلمة المرور الجديدة';
+static const confirmNewPasswordFieldHint = 'تأكيد كلمة المرور الجديدة';
+static const changePasswordRule = '8 أحرف على الأقل، ويجب أن تختلف عن كلمة المرور الحالية';
+static const savePassword = 'حفظ كلمة المرور';
+static const saving = 'جارٍ الحفظ...';
+static const passwordChangedTitle = 'تم تغيير كلمة المرور بنجاح';
+static const backToSettings = 'العودة إلى الإعدادات';
 }

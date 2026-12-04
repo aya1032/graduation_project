@@ -7,6 +7,7 @@ class UserModel extends Equatable {
     required this.email,
     required this.childName,
     required this.childAge,
+    this.childGender,
   });
 
   final String id;
@@ -14,6 +15,7 @@ class UserModel extends Equatable {
   final String email;
   final String childName;
   final int childAge;
+  final String? childGender;
 
   // أسماء الحقول (keys) لازم تطابق اللي الباك بيرجّعه
   factory UserModel.fromJson(Map<String, dynamic> json) {
@@ -23,6 +25,7 @@ class UserModel extends Equatable {
       email: json['email'] as String? ?? '',
       childName: json['childName'] as String? ?? '',
       childAge: (json['childAge'] as num?)?.toInt() ?? 0,
+      childGender: json['childGender'] as String?,
     );
   }
 

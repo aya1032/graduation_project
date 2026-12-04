@@ -15,6 +15,12 @@ import 'package:aman_graduation_broject/features/fears/data/repositories/fake_fe
 import 'package:aman_graduation_broject/features/fears/data/repositories/fear_repositories.dart';
 import 'package:aman_graduation_broject/features/fears/view/fear_home_screen.dart';
 import 'package:aman_graduation_broject/features/fears/view/fear_selection_screen.dart';
+import 'package:aman_graduation_broject/features/home/view/home_shell.dart';
+import 'package:aman_graduation_broject/features/profile/cubit/profile_cubit.dart';
+import 'package:aman_graduation_broject/features/profile/data/repository/profile_repository.dart';
+import 'package:aman_graduation_broject/features/setting/cubit/setting_cubit.dart';
+import 'package:aman_graduation_broject/features/setting/data/repository/setting_repository.dart';
+import 'package:aman_graduation_broject/features/setting/view/change_password_screen.dart';
 import 'package:aman_graduation_broject/features/splash/cubit/splash-cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -88,6 +94,36 @@ final appRouter = GoRouter(
   path: '/fear-home/:fearId',
   builder: (context, state) =>
       FearHomeScreen(fearId: state.pathParameters['fearId']!),
+),
+
+
+
+GoRoute(
+  path: '/home',
+  builder: (context, state) => MultiBlocProvider(
+    providers: [
+      BlocProvider(create: (_) => FearCubit(sl<FearRepository>())),
+      BlocProvider(
+        create: (_) => ProfileCubit(sl<ProfileRepository>())..load(),
+      ),
+    ],
+    child: const HomeShell(),
+  ),
+),
+GoRoute(
+  path: '/assessment-intro',
+  builder: (context, state) => const Scaffold(
+    body: Center(child: Text('تمهيد التقييم (قريباً)')),
+  ),
+),
+
+
+GoRoute(
+  path: '/change-password',
+  builder: (context, state) => BlocProvider(
+    create: (_) => ChangePasswordCubit(sl<SettingsRepository>()),
+    child: const ChangePasswordScreen(),
+  ),
 ),
 
 

@@ -14,5 +14,6 @@ class ApiEndpoints {
   static const resetPassword = '/api/auth/reset-password';
   static const userFears = '/api/user/fears';
   static const userProfile = '/api/user/profile';
+  static const changePassword = '/api/user/change-password';
   
 }

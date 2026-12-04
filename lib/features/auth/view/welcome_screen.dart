@@ -8,7 +8,7 @@ import '../../../core/widgets/app_button.dart';
 class WelcomeScreen extends StatelessWidget {
   const WelcomeScreen({super.key});
 
-  void _next(BuildContext context) => context.go('/fear-selection');
+  void _next(BuildContext context) => context.go('/home');
 
   @override
   Widget build(BuildContext context) {

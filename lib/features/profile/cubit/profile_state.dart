@@ -1,0 +1,26 @@
+import 'package:aman_graduation_broject/features/auth/data/model/user_model.dart';
+import 'package:equatable/equatable.dart';
+
+abstract class ProfileState extends Equatable {
+  const ProfileState();
+  @override
+  List<Object?> get props => [];
+}
+
+class ProfileLoading extends ProfileState {
+  const ProfileLoading();
+}
+
+class ProfileLoaded extends ProfileState {
+  const ProfileLoaded(this.user);
+  final UserModel user;
+  @override
+  List<Object?> get props => [user];
+}
+
+class ProfileError extends ProfileState {
+  const ProfileError(this.message);
+  final String message;
+  @override
+  List<Object?> get props => [message];
+}

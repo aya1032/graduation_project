@@ -23,4 +23,5 @@ class FearCubit extends Cubit<FearState> {
       (_) => emit(FearSaved(fearId)),
     );
   }
+  void reset() => emit(const FearInitial());
 }
