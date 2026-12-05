@@ -142,4 +142,19 @@ static const savePassword = 'حفظ كلمة المرور';
 static const saving = 'جارٍ الحفظ...';
 static const passwordChangedTitle = 'تم تغيير كلمة المرور بنجاح';
 static const backToSettings = 'العودة إلى الإعدادات';
+static const editProfileTitle = 'تعديل بيانات البروفايل';
+static const saveChanges = 'حفظ التعديلات';
+static const profileUpdated = 'تم حفظ التعديلات';
+// Assessment intro
+static const introTitle = 'قبل ما نبدأ';
+static const introSubtitle = 'أسئلة بسيطة تساعدنا نفهم حالة طفلك ونجهّز له الخطة المناسبة';
+static const introStep1Title = 'الخطوة الأولى: أسئلة لولي الأمر';
+static const introStep1Text = 'إجاباتك عن ملاحظاتك على طفلك، وتستغرق دقائق قليلة';
+static const introStep2Title = 'الخطوة الثانية: أسئلة الطفل';
+static const introStep2Text = 'لأطفال من 6 سنوات فما فوق، بمساعدتك';
+static const introDisclaimer = 'هذا التقييم مؤشر إرشادي أولي وليس تشخيصاً طبياً، ولا يغني عن استشارة أخصائي نفسي.';
+static const introStart = 'ابدأ التقييم';
+static const parentQuestionsTitle = 'أسئلة لولي الأمر';
+static String questionOf(int n, int total) => 'السؤال $n من $total';
+static const retry = 'إعادة المحاولة';
 }

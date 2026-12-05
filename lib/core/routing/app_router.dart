@@ -1,4 +1,8 @@
 import 'package:aman_graduation_broject/core/di/injection_container.dart';
+import 'package:aman_graduation_broject/features/assestments/data/cubit/parent_question_cubit.dart';
+import 'package:aman_graduation_broject/features/assestments/data/repositories/assestment_repository.dart';
+import 'package:aman_graduation_broject/features/assestments/view/assestment_introduction_screen.dart';
+import 'package:aman_graduation_broject/features/assestments/view/parent_question_screen.dart';
 import 'package:aman_graduation_broject/features/auth/cubit/forgetpassword/forgetpassword_cubit.dart';
 import 'package:aman_graduation_broject/features/auth/cubit/login/login_cubit.dart';
 import 'package:aman_graduation_broject/features/auth/cubit/register/register_cubit.dart';
@@ -18,9 +22,11 @@ import 'package:aman_graduation_broject/features/fears/view/fear_selection_scree
 import 'package:aman_graduation_broject/features/home/view/home_shell.dart';
 import 'package:aman_graduation_broject/features/profile/cubit/profile_cubit.dart';
 import 'package:aman_graduation_broject/features/profile/data/repository/profile_repository.dart';
+import 'package:aman_graduation_broject/features/setting/cubit/edit_profile/edit_profile_cubit.dart';
 import 'package:aman_graduation_broject/features/setting/cubit/setting_cubit.dart';
 import 'package:aman_graduation_broject/features/setting/data/repository/setting_repository.dart';
 import 'package:aman_graduation_broject/features/setting/view/change_password_screen.dart';
+import 'package:aman_graduation_broject/features/setting/view/edit_profile_screen.dart';
 import 'package:aman_graduation_broject/features/splash/cubit/splash-cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -112,9 +118,23 @@ GoRoute(
 ),
 GoRoute(
   path: '/assessment-intro',
-  builder: (context, state) => const Scaffold(
-    body: Center(child: Text('تمهيد التقييم (قريباً)')),
-  ),
+  builder: (context, state) => const AssessmentIntroScreen(),
+),
+
+
+// app_router.dart
+GoRoute(
+  path: '/edit-profile',
+  builder: (context, state) {
+    final profileCubit = state.extra as ProfileCubit;
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider.value(value: profileCubit),
+        BlocProvider(create: (_) => EditProfileCubit(sl<SettingsRepository>())),
+      ],
+      child: const EditProfileScreen(),
+    );
+  },
 ),
 
 
@@ -123,6 +143,15 @@ GoRoute(
   builder: (context, state) => BlocProvider(
     create: (_) => ChangePasswordCubit(sl<SettingsRepository>()),
     child: const ChangePasswordScreen(),
+  ),
+),
+
+GoRoute(
+  path: '/parent-questionnaire',
+  builder: (context, state) => BlocProvider(
+    create: (_) =>
+        ParentQuestionnaireCubit(sl<AssessmentRepository>())..load(),
+    child: const ParentQuestionnaireScreen(),
   ),
 ),
 

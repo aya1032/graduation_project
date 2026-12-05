@@ -1,5 +1,7 @@
 import 'package:aman_graduation_broject/core/routing/app_router.dart';
 import 'package:aman_graduation_broject/core/routing/start_route_resolver.dart';
+import 'package:aman_graduation_broject/features/assestments/data/repositories/assestment_repository.dart';
+import 'package:aman_graduation_broject/features/assestments/data/repositories/fake_assestment_repository.dart';
 import 'package:aman_graduation_broject/features/auth/data/data%20sources/auth_local_data_source.dart';
 import 'package:aman_graduation_broject/features/auth/data/data%20sources/auth_remote_data_source.dart';
 import 'package:aman_graduation_broject/features/fears/data/data_source/fear_remote_data_source.dart';
@@ -65,5 +67,8 @@ sl.registerLazySingleton<SettingsRemoteDataSource>(
 );
 sl.registerLazySingleton<SettingsRepository>(
   () => SettingsRepositoryImpl(sl<SettingsRemoteDataSource>()),
+);
+sl.registerLazySingleton<AssessmentRepository>(
+  () => FakeAssessmentRepository(), // نبدّله بالحقيقي لما الباك يجهز
 );
 }

@@ -1,6 +1,8 @@
+import 'package:aman_graduation_broject/features/auth/data/model/character_option.dart';
 import 'package:aman_graduation_broject/features/profile/view/widgets/state_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/constant/app_string.dart';
 import '../../../core/theme/app_colors.dart';
@@ -54,10 +56,16 @@ class ProfileTab extends StatelessWidget {
                 child: Column(
                   children: [
                     const SizedBox(height: 12),
-                    Image.asset('assets/images/image copy 9.png',
-                        height: 40, fit: BoxFit.contain),
+                    // Image.asset('assets/images/image copy 9.png',
+                    //     height: 40, fit: BoxFit.contain),
                     const SizedBox(height: 20),
-                    const ProfileAvatar(), // assetPath: لما نبني اختيار الشخصية
+                    //const ProfileAvatar(), // assetPath: لما نبني اختيار الشخصية
+                    ProfileAvatar(
+                      
+  assetPath: characterAssetById(
+    user.interests.isNotEmpty ? user.interests.first : null,
+  ),
+),
                     const SizedBox(height: 14),
                     ProfileHeader(
                       childName: user.childName,
@@ -66,7 +74,7 @@ class ProfileTab extends StatelessWidget {
                       childGender: user.childGender,
                     ),
                     const SizedBox(height: 20),
-                    const ProgramCard(), // onStart: لما صفحة الأسئلة تجهز
+                    ProgramCard(onStart: () => context.push('/assessment-intro')), // onStart: لما صفحة الأسئلة تجهز
                     const SizedBox(height: 16),
                     Row(
                       children: [

@@ -1,5 +1,7 @@
+import 'package:aman_graduation_broject/features/profile/cubit/profile_cubit.dart';
 import 'package:aman_graduation_broject/features/setting/view/widgets/setting_tile.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/constant/app_string.dart';
@@ -78,7 +80,11 @@ class _SettingsTabState extends State<SettingsTab> {
                 icon: Icons.person_outline,
                 title: AppStrings.editProfile,
                 subtitle: AppStrings.editProfileSub,
-                onTap: _soon,
+                // settings_tab.dart
+onTap: () {
+  final profileCubit = context.read<ProfileCubit>();
+  context.push('/edit-profile', extra: profileCubit);
+},
               ),
               const SizedBox(height: 12),
               SettingsTile(

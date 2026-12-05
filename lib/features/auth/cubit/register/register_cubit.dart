@@ -18,6 +18,7 @@ class RegisterCubit extends Cubit<RegisterState> {
     required String confirmPassword,
     required String childName,
     required int childAge,
+    required String characterId,
   }) async {
     emit(const RegisterLoading());
 
@@ -28,6 +29,7 @@ class RegisterCubit extends Cubit<RegisterState> {
       confirmPassword: confirmPassword, // من غير trim
       childName: childName.trim(),
       childAge: childAge,
+      interests: [characterId],
     );
 
     final result = await _repository.register(request);

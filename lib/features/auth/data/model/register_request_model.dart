@@ -6,6 +6,7 @@ class RegisterRequestModel {
     required this.confirmPassword,
     required this.childName,
     required this.childAge,
+    required this.interests,
   });
 
   final String parentName;
@@ -14,6 +15,7 @@ class RegisterRequestModel {
   final String confirmPassword;
   final String childName;
   final int childAge;
+  final List<String> interests;
 
   Map<String, dynamic> toJson() => {
         'parentName': parentName,
@@ -22,5 +24,6 @@ class RegisterRequestModel {
         'confirmPassword': confirmPassword,
         'childName': childName,
         'childAge': childAge,
+        'interests': interests,
       };
 }

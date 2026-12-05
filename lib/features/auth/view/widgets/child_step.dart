@@ -1,4 +1,5 @@
 import 'package:aman_graduation_broject/core/constant/app_string.dart';
+import 'package:aman_graduation_broject/features/auth/view/widgets/character_selector.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -23,6 +24,11 @@ class RegisterChildStep extends StatelessWidget {
     required this.onAgeChanged,
     required this.onTermsChanged,
     required this.onRegister,
+    required this.characterId,
+required this.characterError,
+required this.onCharacterChanged,
+
+
   });
 
   final GlobalKey<FormState> formKey;
@@ -33,6 +39,9 @@ class RegisterChildStep extends StatelessWidget {
   final ValueChanged<int> onAgeChanged;
   final ValueChanged<bool> onTermsChanged;
   final VoidCallback onRegister;
+  final String? characterId;
+final bool characterError;
+final ValueChanged<String> onCharacterChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -58,6 +67,12 @@ class RegisterChildStep extends StatelessWidget {
                 showError: ageError,
                 onChanged: onAgeChanged,
               ),
+              const SizedBox(height: 16),
+CharacterSelector(
+  selectedId: characterId,
+  showError: characterError,
+  onChanged: onCharacterChanged,
+),
             ],
           ),
           const SizedBox(height: 12),

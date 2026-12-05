@@ -31,6 +31,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
   int? _childAge;
   bool _ageError = false;
   bool _acceptedTerms = false;
+  String? _characterId;
+  bool _characterError = false;
 
   @override
   void dispose() {
@@ -55,20 +57,22 @@ class _RegisterScreenState extends State<RegisterScreen> {
     }
   }
 
-  void _onRegister() {
-    final formValid = _childFormKey.currentState!.validate();
-    if (_childAge == null) setState(() => _ageError = true);
-    if (!formValid || _childAge == null) return;
+ void _onRegister() {
+  final formValid = _childFormKey.currentState!.validate();
+  if (_childAge == null) setState(() => _ageError = true);
+  if (_characterId == null) setState(() => _characterError = true);
+  if (!formValid || _childAge == null || _characterId == null) return;
 
-    context.read<RegisterCubit>().register(
-          parentName: _parentNameController.text,
-          email: _emailController.text,
-          password: _passwordController.text,
-          confirmPassword: _confirmController.text,
-          childName: _childNameController.text,
-          childAge: _childAge!,
-        );
-  }
+  context.read<RegisterCubit>().register(
+        parentName: _parentNameController.text,
+        email: _emailController.text,
+        password: _passwordController.text,
+        confirmPassword: _confirmController.text,
+        childName: _childNameController.text,
+        childAge: _childAge!,
+        characterId: _characterId!,
+      );
+}
 
   @override
   Widget build(BuildContext context) {
@@ -154,6 +158,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                 childAge: _childAge,
                                 ageError: _ageError,
                                 acceptedTerms: _acceptedTerms,
+                                characterId: _characterId,
+                                characterError: _characterError,
+                                onCharacterChanged: (id) => setState(() {
+                                _characterId = id;
+                                _characterError = false;
+                                        }),
                                 onAgeChanged: (age) => setState(() {
                                   _childAge = age;
                                   _ageError = false;
